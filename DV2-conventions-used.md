@@ -1,6 +1,6 @@
 This plugin uses many conventions for building the DV2 data warehouse. Using these conventions reduces the effort of describing the data warehouse.
 
-The data warehouse may have more than one data source. The load data from every data source will be read from CSV files in a data source specific data directory on the DB server. These CSV files will be loaded into a data source specific schema in the DB.
+The data warehouse may have more than one data source. The load data from every data source will be read from CSV files in a data source specific data directory in the Docker environment. These CSV files will be loaded into a data source specific schema in the DB.
 
 The DV2 data warehouse is defined as a dbt project with a specific model structure. Here is an example:
 ```
