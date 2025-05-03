@@ -127,4 +127,11 @@ models:
 
 ```
 
+The models directory uses a structure like this:
+* s01_psa_stage - the models used for publishing the PSA stage tables
+* s02_raw_stage - the models used for publishing the raw stage tables
+* s03_stage - the models used for publishing the stage tables
+* s04_raw_vault - the models used to publish the RawVault objects
+* s07_business_vault - the models used to publish the BusinessVault objects
+
 ((to be continued))
