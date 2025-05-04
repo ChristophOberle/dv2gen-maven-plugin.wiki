@@ -1,8 +1,29 @@
 This plugin uses many conventions for building the DV2 data warehouse. Using these conventions reduces the effort of describing the data warehouse.
 
-The data warehouse may have more than one data source. The load data from every data source will be read from CSV files in a data source specific data directory in the Docker environment. These CSV files will be loaded into a data source specific schema in the DB.
+### Only Postgres supported
+The only database management system supported is Postgres. If you want to use dv2gen, use Postgres! Do not try to tweak it for an other dbms. The whole data warehouse is implemented in one Postgres DB.
 
-The DV2 data warehouse is defined as a dbt project with a specific model structure. Here is an example:
+### All data loads use CSV files
+The interface to the data sources is CSV files. There are no other interfaces provided. If you want to use dv2gen, do not try to access the data sources through other interfaces. Or at least always generate a CSV file for the load data.
+
+### All CSV files are loaded into data source specific schemas in the Postgres DB
+The DWH software used (AutomateDV) expects the source data to be delivered as SQL tables. The CSV files are loaded into data source specific schemas in the DWH database.
+
+### The data loading into the DWH is implemented as dbt processes
+The processes to load the data from the data source specific schemas into the stage, the RawVault, the BusinessVault and the marts  is done through dbt commands.
+
+### The DWH system is deployed as a Docker container
+The data warehouse system is deployed as a Docker container. The DWH processes are run inside the container.
+
+### The dbt project has a fixed model structure
+The dbt models directory uses a structure like this:
+* s01_psa_stage - the models used for publishing the PSA stage tables
+* s02_raw_stage - the models used for publishing the raw stage tables
+* s03_stage - the models used for publishing the stage tables
+* s04_raw_vault - the models used to publish the RawVault objects
+* s07_business_vault - the models used to publish the BusinessVault objects
+
+Here is an example for the dbt_project.yml file :
 ```
 name: dbtvault_Data_Warehouse
 profile: dbtvault_Data_Warehouse
@@ -126,12 +147,5 @@ models:
             select: ['dwh_admins', 'dwh_users']
 
 ```
-
-The models directory uses a structure like this:
-* s01_psa_stage - the models used for publishing the PSA stage tables
-* s02_raw_stage - the models used for publishing the raw stage tables
-* s03_stage - the models used for publishing the stage tables
-* s04_raw_vault - the models used to publish the RawVault objects
-* s07_business_vault - the models used to publish the BusinessVault objects
 
 ((to be continued))
