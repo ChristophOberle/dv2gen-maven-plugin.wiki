@@ -21,6 +21,6 @@ Here is an example configuration:
 </business_vault>
 
 ```
-In this example an as-of-date table business_days is defined.
+In this example an as_of_date table business_days is defined.
 
 This as_of_date table is used to generate PIT tables for all satellites on the hubs and links defined in the RawVault for the given business_days.
