@@ -54,7 +54,8 @@ src/
                DatabaseGrants/   - directory that contains scripts to create 
                                    roles and users and to grant access rights in the database
             dbt_project.yml      - the yaml file that describes the dbt project
-            packages.yml         - the yaml file that describes the used dbt packages (at least AutomateDV)
+            packages.yml         - the yaml file that describes the used dbt packages 
+                                   (at least AutomateDV)
 ```
 
 You will find more information on these in the example project (stay tuned or ask!)
