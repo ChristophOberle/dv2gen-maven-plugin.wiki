@@ -216,6 +216,7 @@ For every hub and link the satellites are defined.
 
                   @name - Name of the stage object (used for psa_stage, raw_stage and stage)
                   @record_source_suffix - the suffix for the RECORD SOURCE column
+                  @psa - false: do not use a PSA for this stage 
                   @psa_description - description for psa_stage
                   @raw_description - description for raw_stage
                   @stg_description - description for stage
