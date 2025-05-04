@@ -45,13 +45,16 @@ src/
    main/
       resources/
          DataVault/
-            batch/   - directory that contains the batch files used to run the data warehouse
+            batch/               - directory that contains the batch files 
+                                   used to run the data warehouse
             models/
-               s08_mart_xyz/ - directory that contains the dbt models for the data mart mart_xyz (this is just an example)
+               s08_mart_xyz/     - directory that contains the dbt models 
+                                   for the data mart mart_xyz (this is just an example)
             sql_scripts/
-               DatabaseGrants/ - directory that contains scripts to create roles and users and to grant access rights in the database
-            dbt_project.yml - the yaml file that describes the dbt project
-            packages.yml - the yaml file that describes the used dbt packages (at least AutomateDV)
+               DatabaseGrants/   - directory that contains scripts to create 
+                                   roles and users and to grant access rights in the database
+            dbt_project.yml      - the yaml file that describes the dbt project
+            packages.yml         - the yaml file that describes the used dbt packages (at least AutomateDV)
 ```
 
 You will find more information on these in the example project (stay tuned or ask!)
