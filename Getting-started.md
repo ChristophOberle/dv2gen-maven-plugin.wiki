@@ -69,8 +69,8 @@ The transformations are a three-step process:
 
 When you build your Maven project with `mvn clean install` these goals are executed in the phases validate, generate-resources and generate-sources. You will find the resulting data warehouse scripts in /target/classes/DataVault:
 
-* The dbt model files are in direcory model
-* the DB scripts are in directory sql_scripts
+* The dbt model files are in direcory model/
+* the DB scripts are in directory sql_script/
 
 ## Deploy your project 
 
