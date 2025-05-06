@@ -57,7 +57,7 @@ src/
                                    (at least AutomateDV)
 ```
 
-You will find more information on these in the example project (stay tuned or ask!)
+You can find more information on these in the example project [dv2gen-example](https://github.com/ChristophOberle/dv2gen-example)
 
 ## Build your Maven project
 
