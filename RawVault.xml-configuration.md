@@ -5,15 +5,18 @@ Everything that is needed to describe the Raw Vault is defined in the configurat
 <!--
   Example XML configuration for the RawVault
 
-  @schemaVersion - the schema version of this configuration file (current version is 3)
+  @schemaVersion - the schema version of this configuration file (current version is 6)
   @company - the name of the company for which the DWH is built
   -->
-<raw_vault schema_version="3" company="ExampleCom" >
+<raw_vault schema_version="6" company="ExampleCom" >
     <!--
       Information on the DWH system
+
+      @name - Name of the Data Warehouse system. It is used for name and profile name of the dbt project
+
       For a system different targets can be defined.
       -->
-    <system>
+    <system name="ExampleCom_DataWarehouse">
        ...
     </system>
     <!--
@@ -44,67 +47,49 @@ In section system the parameters of the DWH system are defined.
 Because a DWH system can have several target environments, like dev, test and prod, the parameters are defined for each target. At least one target must be defined.
 
 ```
+    <!--
+      Information on the DWH system
+
+      @name - Name of the Data Warehouse system. It is used for name and profile name of the dbt project
+
+      For a system different targets can be defined.
+      -->
+    <system name="ExampleCom_DataWarehouse">
         <!--
-          Information on the DWH system
-          For a system different targets can be defined.
+          Information on a system target
+
+          @name - name of the target (usually dev, test, prod)
+          @server - hostname of the DB server
+          @port - port of the DB server
+          @database - name of the Postgres database
+          @schema - Name of the DV2 schema in the database
+          @dbms - Name of the dbms (currently only postgresql)
+          @datavault_dir - path to the DataVault directory on the server
+          @import_dir - path to the import directory on the server
+          @log_dir - path to the log directory on the server
           -->
-        <system>
-            <!--
-              Information on a system target
-
-              @name - name of the target (usually dev, test, prod)
-              @server - hostname of the DB server
-              @database - name of the Postgres database
-              @schema - Name of the DV2 schema in the database
-              @dbms - Name of the dbms (currently only postgresql)
-              -->
-            <target name="dev"
-                    server="db"
-                    database="DataVault"
-                    schema="DATAVAULT"
-                    dbms="postgresql">
-                <!--
-                  Information on all sources used for this target
-
-                  The different data sources for the data warehouse are loaded into data source specific schemas
-                  @name - name of the data source
-                  @database - name of the database containing the data source specific schema
-                  @schema - name of the data source specific schema
-                  @dbms - name of the dbms (currently only postgresql)
-                  -->
-                <source name="opsys1"
-                        database="DataVault"
-                        schema="OPSYS1"
-                        dbms="postgresql"/>
-                <!--
-                  Import directory on the DB server with exports from the data sources
-
-                  This definition is used by /db_sources/file_import
-                  -->
-                <import_dir name="examplecom" dir="/opt/datavault/import"/>
-            </target>
-        </system>
- 
+        <target name="dev"
+                server="localhost"
+                port="15432"
+                database="ExampleCom"
+                schema="DATAVAULT"
+                dbms="postgresql"
+                datavault_dir="<path-to-maven-project>/dv2gen-example/target/classes/DataVault"
+                import_dir="<path-to-maven-project>/dv2gen-example/src/test/resources/ExampleCom-Data"
+                log_dir="<path-to-logs-directory/logs/DataVault"/>
+    </system>
 ```
 
 For every target the following parameters are defined:
 * @name - name of the target (usually dev, test, prod)
 * @server - hostname of the DB server
+* @port - port of the DB server
 * @database - name of the Postgres database
 * @schema - Name of the DV2 schema in the database
 * @dbms - Name of the dbms (currently only postgresql)
-* source - the sources from which the data for the target is retrieved
-* import_dir - the import directory on the DB server, where the exports from the sources can be found
-
-For every source the following parameters are defined for the target:
-* @name - name of the data source
-* @database - name of the Postgres database containing the data source schema
-* @schema - name of the schema containing the data of the data source
-* @dbms - Name of the dbms (currently only postgresql)
-
-for the import directory the following parameters are defined for the target:
-* @name - name of the import directory for all data sources for this target
-* @dir - directory on the DB server containing the load data for all data sources for this target
+* @datavault_dir - the DataVault directory on the server
+* @import_dir - the import directory on the server, where the exports from the sources can be found
+* @log_dir - the directory on the server, where the logs are written
 
 ## Section nat_keys
 In section nat_keys the Business Keys of the DWH are defined:
@@ -150,10 +135,11 @@ For every hub and link the satellites are defined.
           @name - Name of the DB source
           @description - Description of the DB source
           @models_dir - In the dbt model the scripts for this DB source are generated into this sub directory
+          @schema - name of the data source specific schema
           @record_source_prefix - prefix of RECORD_SOURCE value for data read from this DB source
           -->
-        <db_source name="examplecom" description="Sales Data of ExampleCom."
-                   models_dir="examplecom" record_source_prefix="EC">
+        <db_source name="sales" description="Sales Data of ExampleCom."
+                   models_dir="examplecom" schema="SALES" record_source_prefix="SALES">
             <!--
               Information on csv files and import scripts for this DB source
 
@@ -162,7 +148,7 @@ For every hub and link the satellites are defined.
               @timestamp - an indicator whether the file names in import_dir have a suffix _yyyymmdd_hhmmss
               @header - an indicator whether the csv files contain a header line
               -->
-            <file_import script_dir="examplecom" import_dir="examplecom" timestamp="yes" header="yes"/>
+            <file_import script_dir="sales" import_dir="sales" timestamp="yes" header="yes"/>
             <!--
               the definition of the DB table in /system/target/source
 
@@ -210,7 +196,7 @@ For every hub and link the satellites are defined.
 
                   @csv_name - name prefix for the csv file from the source
                   -->
-                <import csv_name="examplecom"/>
+                <import csv_name="orders"/>
                 <!--
                   stage defines the DV2 objects which are created from this db_source/table
 
@@ -221,7 +207,7 @@ For every hub and link the satellites are defined.
                   @raw_description - description for raw_stage
                   @stg_description - description for stage
                   -->
-                <stage name="ec_orders"
+                <stage name="sales_orders"
                        record_source_suffix="ORDERS"
                        psa_description="Persistent Staging Area for Orders"
                        raw_description="Raw Stage for Orders"
