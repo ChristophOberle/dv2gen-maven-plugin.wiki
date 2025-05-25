@@ -2,7 +2,10 @@
 ## Include dv2gen-maven-plugin in your project's pom
 
 Add the plugin to the build section:
-
+```
+    <build>
+        <!-- To use the plugin goals in your POM or parent POM -->
+        <plugins>
             <plugin>
                 <groupId>de.elrebo.plugins</groupId>
                 <artifactId>dv2gen-maven-plugin</artifactId>
@@ -28,6 +31,18 @@ Add the plugin to the build section:
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <configuration>
+                    <overwrite>true</overwrite>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+```
+The dv2gen-maven-plugin is used to generate the artifacts and the maven-resources-plugin with configuration overwrite is used to have a fallback solution to replace generated content with your own content from src/main/resources.
 
 ## Create an XML configuration for your data warehouse in /src/main/xml
 
@@ -53,8 +68,6 @@ src/
                DatabaseGrants/   - directory that contains scripts to create 
                                    roles and users and to grant access rights in the database
             dbt_project.yml      - the yaml file that describes the dbt project
-            packages.yml         - the yaml file that describes the used dbt packages 
-                                   (at least AutomateDV)
 ```
 
 You can find more information on these in the example project [dv2gen-example](https://github.com/ChristophOberle/dv2gen-example)
@@ -67,10 +80,31 @@ The transformations are a three-step process:
 2. Generate an enhanced XML configuration: this step is executed with goal generate-resources-dv2gen in lifecycle phase generate-resources
 3. Generate the scripts for the datawarehouse: this step is executed with goal generate-sources-dv2gen in lifecycle phase generate-sources 
 
-When you build your Maven project with `mvn clean install` these goals are executed in the phases validate, generate-resources and generate-sources. You will find the resulting data warehouse scripts in /target/classes/DataVault:
+When you build your Maven project with `mvn clean install` these goals are executed in the phases validate, generate-resources and generate-sources. You will find the resulting data warehouse scripts in ``/target/classes/DataVault``:
 
-* The dbt model files are in direcory model/
-* the DB scripts are in directory sql_script/
+* The dbt model files are in direcory ``model/``
+* the DB scripts are in directory ``sql_script/``
+
+In addition some files are generated in ``target/classes/templates``. These files can be used to supply the other components which are required to run the data warehouse, but which are currently not generated ready-to-use.
+```
+target/
+   classes/
+      templates/
+         DataVault/
+            sql_scripts/
+               DatabaseGrants/   - directory that contains scripts to create 
+                                   roles and users and to grant access rights in the database
+                  CreateRolesAndUsers.sql
+                  CreateSchemas.sql
+            dbt_project.yml      - the yaml file that describes the dbt project
+         home/
+            .dbt/
+               profiles.yml      - the profile entries for the targets defined in RawVault.xml (/system/target)
+                                   This file is used by dbt to connect to the database.
+                                   User and password must be set manually.
+            .pgpass              - the pgpass lines used to define the passwords for the connections to the database.
+                                   User and password must be set manually.
+```
 
 ## Deploy your project 
 
