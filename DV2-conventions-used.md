@@ -14,6 +14,7 @@ The processes to load the data from the data source specific schemas into the st
 
 ### The DWH system is deployed as a Docker container
 ((to be done))The data warehouse system is deployed as a Docker container. The DWH processes are run inside the container.
+
 At the moment you can run the DWH processes from the generated scripts at target/classes/DataVault/batch.
 
 ### The dbt project has a fixed model structure
