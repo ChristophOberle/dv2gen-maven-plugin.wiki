@@ -13,7 +13,8 @@ The DWH software used (AutomateDV) expects the source data to be delivered as SQ
 The processes to load the data from the data source specific schemas into the stage, the RawVault, the BusinessVault and the marts  is done through dbt commands.
 
 ### The DWH system is deployed as a Docker container
-The data warehouse system is deployed as a Docker container. The DWH processes are run inside the container.
+((to be done))The data warehouse system is deployed as a Docker container. The DWH processes are run inside the container.
+At the moment you can run the DWH processes from the generated scripts at target/classes/DataVault/batch.
 
 ### The dbt project has a fixed model structure
 The dbt models directory uses a structure like this:
