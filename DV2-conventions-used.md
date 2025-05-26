@@ -6,6 +6,8 @@ The only database management system supported is Postgres. If you want to use dv
 ### All data loads use CSV files
 The interface to the data sources is CSV files. There are no other interfaces provided. If you want to use dv2gen, do not try to access the data sources through other interfaces. Or at least always generate a CSV file for the load data.
 
+The CSV files do not use <CR>+<LF> at the line ends - what is standard on Windows. They use only <LF> as line ends - the Unix standard.
+
 ### All CSV files are loaded into data source specific schemas in the Postgres DB
 The DWH software used (AutomateDV) expects the source data to be delivered as SQL tables. The CSV files are loaded into data source specific schemas in the DWH database.
 
